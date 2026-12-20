@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Registru licitații – Compania X (asistent AI)</title>
+<meta name="claude:search" content="Aplicație web interactivă de centralizare și sortare a licitațiilor pentru o companie fictivă „X”. Poți rula analiza AI pe 40 de anunțuri simulate, adăuga anunțuri noi, vedea de ce a fost încadrat fiecare, aproba sau respinge, modifica criteriile și genera sinteza zilnică. Are grafice de distribuție și termene, plus KPI înainte și după AI.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--tx:#1b2430;--mut:#5d6877;--bd:#dde2ea;--ac:#1f4e8c;--ok:#1d7a46;--okb:#e3f4ea;--wr:#a15c00;--wrb:#fdf0d9;--no:#6b7380;--nob:#eceef2;--bad:#b3261e;--badb:#fbe5e3}
+@media(prefers-color-scheme:dark){:root{--bg:#12161c;--card:#1b212b;--tx:#e8ecf2;--mut:#9aa5b4;--bd:#2c3542;--ac:#7fb0f0;--ok:#6fd49a;--okb:#16352a;--wr:#f0b45a;--wrb:#3a2d12;--no:#9aa5b4;--nob:#252c37;--bad:#ff9d96;--badb:#3d1c1a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.w{max-width:980px;margin:0 auto;padding:8px 16px}
+.pan{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.pan h2{margin:0 0 10px;font-size:16px}
+.hint{font-size:13px;color:var(--mut);margin:8px 0 0}.meta{color:var(--mut);font-size:13px}
+input,select{font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);min-width:0}
+.bt{font:inherit;padding:8px 14px;border-radius:8px;border:1px solid var(--ac);background:var(--ac);color:var(--bg);cursor:pointer}
+.bt.s{background:var(--card);color:var(--ac)}.gap{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+</style>
+</head>
+<body>
+<style>
+header h1{margin:0 0 4px;font-size:22px}header p{margin:0;color:var(--mut)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--wrb);color:var(--wr);margin-top:8px}
+</style>
+<div class="w"><header><h1>Registru licitații – Compania „X”</h1><p>Asistent AI pentru centralizarea și sortarea anunțurilor de achiziție. AI-ul propune, omul decide.</p><span class="tag">Date simulate · 21.12.2026</span></header></div>
+
+<style>
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.kp{grid-template-columns:repeat(4,1fr)}}
+.k{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px}
+.k b{display:block;font-size:26px}.k span{color:var(--mut);font-size:13px}
+</style>
+<div class="w"><div class="kp" id="kpis"></div></div>
+
+<style>
+.run{display:flex;flex-direction:column;gap:8px}
+.pb{height:10px;border-radius:5px;background:var(--bd);overflow:hidden}.pb i{display:block;height:100%;background:var(--ac);transition:width .15s}
+.pb.g i{background:var(--ok)}
+.st{display:flex;height:22px;border-radius:6px;overflow:hidden;margin:6px 0}
+.st i{display:block;height:100%}.s-rel{background:var(--ok)}.s-dv{background:var(--wr)}.s-nr{background:var(--no)}
+.dl{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;align-items:end;height:64px;margin-top:8px}
+.dl div{background:var(--ac);border-radius:3px 3px 0 0;min-height:2px;opacity:.85}.dl div.u{background:var(--bad)}
+.dn{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;font-size:10px;color:var(--mut);text-align:center}
+@media(min-width:700px){.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}}
+.two>.pan{margin-bottom:10px}
+</style>
+<div class="w"><div class="pan run"><h2>Analiza zilnică</h2>
+<div class="gap"><button class="bt" id="br">▶ Rulează analiza AI pe lot</button><button class="bt s" id="bz">Resetează demo-ul</button><span class="meta" id="rl">Gata. Toate anunțurile sunt analizate.</span></div>
+<div class="pb"><i id="rp" style="width:100%"></i></div></div></div>
+
+<div class="w two"><div class="pan"><h2>Distribuția încadrării</h2><div class="st" id="st"></div><div class="meta" id="stl"></div></div>
+<div class="pan"><h2>Termene în următoarele 14 zile</h2><div class="dl" id="dl"></div><div class="dn" id="dn"></div><p class="hint">Roșu = termen în 7 zile sau mai puțin (doar relevante și de verificat).</p></div></div>
+
+<style>
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.row label{display:flex;flex-direction:column;font-size:13px;color:var(--mut);gap:3px}
+.row input[type=number]{width:130px}
+.cp{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.cp label{flex-direction:row;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--bd);border-radius:99px;color:var(--tx);cursor:pointer;font-size:14px}
+</style>
+<div class="w"><div class="pan"><h2>Criteriile firmei X (le poți modifica)</h2>
+<div class="row"><label>Valoare minimă (lei)<input type="number" id="min" value="100000" step="10000" min="0"></label>
+<label>Zile minime până la termen<input type="number" id="zile" value="5" min="0"></label></div>
+<div class="cp" id="cpv"></div>
+<p class="hint">Coduri CPV (diviziuni) acoperite de firmă. La schimbare, încadrarea se recalculează imediat, ca la corectarea regulilor după testul pe eșantion.</p></div></div>
+
+<style>
+.fm{display:grid;grid-template-columns:1fr;gap:8px}
+@media(min-width:700px){.fm{grid-template-columns:repeat(3,1fr)}}
+.fm input,.fm select{width:100%}
+</style>
+<div class="w"><div class="pan"><h2>Adaugă un anunț nou</h2>
+<form id="fm" class="fm"><input id="fa" placeholder="Autoritate contractantă" required><input id="fo" placeholder="Obiectul achiziției" required>
+<select id="fc"></select><input id="fv" type="number" min="0" step="1000" placeholder="Valoare estimată (lei)" required><input id="ft" type="date" required><input id="fe" placeholder="Cerință eliminatorie (opțional)">
+<div class="gap" style="grid-column:1/-1"><button class="bt" type="submit">Analizează cu AI</button><span class="meta" id="fmm"></span></div></form></div></div>
+
+<style>
+.tb{display:flex;flex-direction:column;gap:10px}
+.ch{display:flex;flex-wrap:wrap;gap:6px}
+.ch button{font:inherit;padding:6px 12px;border:1px solid var(--bd);border-radius:99px;background:var(--card);color:var(--tx);cursor:pointer}
+.ch button[aria-pressed=true]{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.lst{display:flex;flex-direction:column;gap:8px}
+.it{background:var(--card);border:1px solid var(--bd);border-left:5px solid var(--no);border-radius:12px;padding:12px;display:grid;gap:6px}
+.it.rel{border-left-color:var(--ok)}.it.dv{border-left-color:var(--wr)}.it.pe{opacity:.45;border-left-color:var(--bd)}.it.nw{outline:2px solid var(--ac)}
+.it h3{margin:0;font-size:15px;cursor:pointer}
+.bd{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:99px}
+.b-rel{background:var(--okb);color:var(--ok)}.b-dv{background:var(--wrb);color:var(--wr)}.b-nr{background:var(--nob);color:var(--no)}.b-urg{background:var(--badb);color:var(--bad)}
+.act{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.act button{font:inherit;padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer}
+.act button.on-ok{background:var(--ok);color:var(--bg);border-color:var(--ok)}.act button.on-no{background:var(--bad);color:var(--bg);border-color:var(--bad)}
+.dt{background:var(--bg);border-radius:8px;padding:8px 10px;font-size:14px;display:grid;gap:3px}
+.y{color:var(--ok)}.x{color:var(--bad)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bar select{width:auto}
+</style>
+<div class="w tb"><div class="bar"><div class="ch" id="chips"></div><select id="so" aria-label="Sortare"><option value="t">Sortare: termen</option><option value="v">Sortare: valoare</option><option value="c">Sortare: încadrare</option></select></div>
+<input type="search" id="q" placeholder="Caută după autoritate sau obiect…" style="width:100%">
+<div class="pan"><div class="meta" id="dp">Decizii: 0 din 0</div><div class="pb g" style="margin-top:6px"><i id="dpb" style="width:0%"></i></div><p class="hint">Atinge titlul unui anunț ca să vezi de ce a fost încadrat așa.</p></div>
+<div class="lst" id="lst"></div></div>
+
+<style>
+.sy{white-space:pre-wrap;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:10px;font-size:14px;margin-top:10px}
+</style>
+<div class="w"><div class="pan"><h2>Sinteza zilnică (ciornă, trimisă doar după aprobare)</h2>
+<div class="gap"><button class="bt" id="bs">Generează sinteza</button><button class="bt s" id="bc">Copiază sinteza</button><button class="bt s" id="bv">Copiază evidența (CSV)</button></div>
+<div class="sy" id="sy" hidden></div><p class="hint" id="cm"></p></div></div>
+
+<style>
+.cmp{width:100%;border-collapse:collapse;font-size:14px}
+.cmp th,.cmp td{padding:8px;border-bottom:1px solid var(--bd);text-align:left}
+.cmp td:last-child{color:var(--ok);font-weight:600}
+.br{height:10px;border-radius:5px;background:var(--bd);margin-top:4px;overflow:hidden}.br i{display:block;height:100%;background:var(--ac)}
+</style>
+<div class="w"><div class="pan"><h2>Rezultate: înainte și după AI (simulat)</h2>
+<table class="cmp"><thead><tr><th>KPI</th><th>Înainte</th><th>După AI</th></tr></thead><tbody>
+<tr><td>Timp de execuție (40 anunțuri)</td><td>120 min</td><td>20 min</td></tr>
+<tr><td>Erori identificate</td><td>6 din 40</td><td>1 din 40</td></tr>
+<tr><td>Volum procesat</td><td>40 unități</td><td>40 unități</td></tr>
+<tr><td>Cost operațional</td><td>100 lei</td><td>25 lei</td></tr></tbody></table>
+<div class="meta" style="margin-top:10px">Timp: manual <div class="br"><i style="width:100%"></i></div> cu AI <div class="br"><i style="width:17%"></i></div></div>
+<p class="hint">Valorile sunt un scenariu simulat. Verificarea umană este inclusă în cele 20 de minute.</p></div></div>
+<div class="w"><p class="hint">Construit cu Claude pentru lucrarea practică „Utilizarea inteligenței artificiale”. Datele și autoritățile sunt inventate.</p></div>
+
+<script>
+const REF=new Date('2026-12-21T00:00:00');
+const BASE=[{"id": "L-001", "aut": "Regia Autonomă de Servicii Publice", "obj": "Remorci speciale pentru transport echipamente", "cpv": "34223000", "val": 1697000, "termen": "2027-01-02", "cer": ""}, {"id": "L-002", "aut": "Direcția de Transport Public", "obj": "Piese de schimb pentru vehicule speciale", "cpv": "34300000", "val": 173000, "termen": "2027-01-25", "cer": ""}, {"id": "L-003", "aut": "Poliția Locală Sector 5", "obj": "Echipamente IT pentru birouri", "cpv": "30213000", "val": 339000, "termen": "2026-12-25", "cer": ""}, {"id": "L-004", "aut": "Agenția pentru Securitate Civilă", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 83000, "termen": "2026-12-23", "cer": ""}, {"id": "L-005", "aut": "Primăria Orașului Valea Mare", "obj": "Servicii de catering pentru evenimente", "cpv": "55320000", "val": 142000, "termen": "2026-12-24", "cer": ""}, {"id": "L-006", "aut": "Administrația Porturilor Dunărene", "obj": "Echipamente IT pentru birouri", "cpv": "30213000", "val": 192000, "termen": "2026-12-27", "cer": ""}, {"id": "L-007", "aut": "Agenția pentru Securitate Civilă", "obj": "Autovehicule tactice de transport personal", "cpv": "34144700", "val": 4312000, "termen": "2026-12-23", "cer": ""}, {"id": "L-008", "aut": "Agenția pentru Securitate Civilă", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 201000, "termen": "2027-01-15", "cer": ""}, {"id": "L-009", "aut": "Direcția de Transport Public", "obj": "Autovehicule tactice de transport personal", "cpv": "34144700", "val": 1642000, "termen": "2026-12-23", "cer": "experiență similară de 3 ani"}, {"id": "L-010", "aut": "Universitatea Tehnică din Nordul Țării", "obj": "Remorci speciale pentru transport echipamente", "cpv": "34223000", "val": 1778000, "termen": "2026-12-30", "cer": ""}, {"id": "L-011", "aut": "Unitatea Militară 01234", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 276000, "termen": "2027-01-15", "cer": ""}, {"id": "L-012", "aut": "Spitalul Județean de Urgență", "obj": "Sisteme de comunicații radio tactice", "cpv": "32230000", "val": 1385000, "termen": "2026-12-27", "cer": "certificare de securitate NATO"}, {"id": "L-013", "aut": "Ministerul Dezvoltării Regionale", "obj": "Servicii de curățenie în clădiri", "cpv": "90910000", "val": 250000, "termen": "2027-01-15", "cer": ""}, {"id": "L-014", "aut": "Poliția Locală Sector 5", "obj": "Combustibil pentru parcul auto", "cpv": "09134100", "val": 299000, "termen": "2026-12-24", "cer": ""}, {"id": "L-015", "aut": "Agenția pentru Securitate Civilă", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 487000, "termen": "2026-12-27", "cer": ""}, {"id": "L-016", "aut": "Compania Națională de Drumuri", "obj": "Servicii de catering pentru evenimente", "cpv": "55320000", "val": 170000, "termen": "2027-01-02", "cer": ""}, {"id": "L-017", "aut": "Universitatea Tehnică din Nordul Țării", "obj": "Generatoare electrice mobile", "cpv": "31120000", "val": 593000, "termen": "2027-01-08", "cer": ""}, {"id": "L-018", "aut": "Compania Națională de Drumuri", "obj": "Piese de schimb pentru vehicule speciale", "cpv": "34300000", "val": 314000, "termen": "2027-01-02", "cer": ""}, {"id": "L-019", "aut": "Direcția de Transport Public", "obj": "Autovehicule tactice de transport personal", "cpv": "34144700", "val": 1682000, "termen": "2027-01-20", "cer": "experiență similară de 3 ani"}, {"id": "L-020", "aut": "Poliția Locală Sector 5", "obj": "Autovehicule tactice de transport personal", "cpv": "34144700", "val": 1488000, "termen": "2027-01-20", "cer": ""}, {"id": "L-021", "aut": "Inspectoratul Județean pentru Situații de Urgență", "obj": "Autocamion pentru transport tabără mobilă", "cpv": "34134000", "val": 3254000, "termen": "2027-01-11", "cer": "garanție de participare de 3%"}, {"id": "L-022", "aut": "Agenția pentru Securitate Civilă", "obj": "Remorci speciale pentru transport echipamente", "cpv": "34223000", "val": 607000, "termen": "2027-01-15", "cer": ""}, {"id": "L-023", "aut": "Ministerul Dezvoltării Regionale", "obj": "Medicamente și materiale sanitare", "cpv": "33600000", "val": 1594000, "termen": "2026-12-30", "cer": ""}, {"id": "L-024", "aut": "Primăria Orașului Valea Mare", "obj": "Servicii de catering pentru evenimente", "cpv": "55320000", "val": 94000, "termen": "2026-12-24", "cer": ""}, {"id": "L-025", "aut": "Primăria Orașului Valea Mare", "obj": "Autovehicule tactice de transport personal", "cpv": "34144700", "val": 2360000, "termen": "2026-12-30", "cer": ""}, {"id": "L-026", "aut": "Regia Autonomă de Servicii Publice", "obj": "Servicii de curățenie în clădiri", "cpv": "90910000", "val": 217000, "termen": "2027-01-08", "cer": ""}, {"id": "L-027", "aut": "Administrația Porturilor Dunărene", "obj": "Combustibil pentru parcul auto", "cpv": "09134100", "val": 1004000, "termen": "2026-12-25", "cer": ""}, {"id": "L-028", "aut": "Universitatea Tehnică din Nordul Țării", "obj": "Echipamente de securitate perimetrală", "cpv": "35120000", "val": 2152000, "termen": "2027-01-08", "cer": "autorizație ANCEX"}, {"id": "L-029", "aut": "Primăria Orașului Valea Mare", "obj": "Servicii de curățenie în clădiri", "cpv": "90910000", "val": 285000, "termen": "2026-12-27", "cer": ""}, {"id": "L-030", "aut": "Administrația Porturilor Dunărene", "obj": "Echipamente de securitate perimetrală", "cpv": "35120000", "val": 1221000, "termen": "2027-01-25", "cer": ""}, {"id": "L-031", "aut": "Compania Națională de Drumuri", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 382000, "termen": "2026-12-23", "cer": ""}, {"id": "L-032", "aut": "Spitalul Județean de Urgență", "obj": "Corturi și echipamente de campare", "cpv": "39522530", "val": 68000, "termen": "2027-01-02", "cer": ""}, {"id": "L-033", "aut": "Regia Autonomă de Servicii Publice", "obj": "Remorci speciale pentru transport echipamente", "cpv": "34223000", "val": 396000, "termen": "2026-12-30", "cer": ""}, {"id": "L-034", "aut": "Administrația Porturilor Dunărene", "obj": "Lucrări de reabilitare drum comunal", "cpv": "45233140", "val": 2068000, "termen": "2027-01-20", "cer": ""}, {"id": "L-035", "aut": "Regia Autonomă de Servicii Publice", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 344000, "termen": "2026-12-25", "cer": ""}, {"id": "L-036", "aut": "Spitalul Județean de Urgență", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 582000, "termen": "2026-12-23", "cer": ""}, {"id": "L-037", "aut": "Primăria Orașului Valea Mare", "obj": "Lucrări de reabilitare drum comunal", "cpv": "45233140", "val": 3868000, "termen": "2027-01-25", "cer": ""}, {"id": "L-038", "aut": "Universitatea Tehnică din Nordul Țării", "obj": "Lucrări de reabilitare drum comunal", "cpv": "45233140", "val": 5845000, "termen": "2027-01-25", "cer": ""}, {"id": "L-039", "aut": "Primăria Orașului Valea Mare", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 580000, "termen": "2026-12-28", "cer": ""}, {"id": "L-040", "aut": "Administrația Porturilor Dunărene", "obj": "Echipament individual de protecție", "cpv": "18143000", "val": 369000, "termen": "2026-12-25", "cer": ""}];
+const DIVS={'34':'Vehicule','35':'Securitate/apărare','31':'Echipamente electrice','32':'Radio/comunicații','18':'Echipament de protecție','39':'Mobilier/corturi','30':'Birotică/IT','33':'Medical','45':'Lucrări construcții','55':'Catering/HoReCa','90':'Curățenie','09':'Combustibil'};
+const DEF={min:100000,zile:5,divs:['34','35','31','32','18']};
+let crit=JSON.parse(JSON.stringify(DEF)),dec={},extra=[],filter='all',qs='',sortBy='t',open={},done=null,fresh=null,timer=null;
+const $=i=>document.getElementById(i);
+const fmt=n=>n.toLocaleString('ro-RO');
+const days=n=>Math.round((new Date(n.termen+'T00:00:00')-REF)/864e5);
+const dm=n=>n.termen.split('-').reverse().join('.');
+function checks(n){const d=days(n),inD=crit.divs.includes(n.cpv.slice(0,2));
+return[[inD,'Cod CPV '+n.cpv+(inD?' în domeniul firmei':' în afara domeniului firmei')],[n.val>=crit.min,'Valoare '+fmt(n.val)+' lei (minim '+fmt(crit.min)+')'],[d>=crit.zile,'Termen în '+d+' zile (minim '+crit.zile+')'],[!n.cer,n.cer?'Cerință eliminatorie: '+n.cer:'Fără cerințe eliminatorii']]}
+function cls(n){const d=days(n);if(!crit.divs.includes(n.cpv.slice(0,2)))return{c:'nr',m:'Cod CPV în afara domeniului firmei X'};
+const r=[];if(n.val<crit.min)r.push('valoare sub '+fmt(crit.min)+' lei');if(d<crit.zile)r.push('doar '+d+' zile până la termen');if(n.cer)r.push('cerință eliminatorie: '+n.cer);
+return r.length?{c:'dv',m:r.join('; ')}:{c:'rel',m:'CPV și valoare potrivite, termen suficient'}}
+const LBL={rel:'Relevant',dv:'De verificat',nr:'Nerelevant'},ORD={rel:0,dv:1,nr:2};
+function allN(){const a=BASE.concat(extra);const p=done===null?a.length:done;return a.map((n,i)=>({...n,d:days(n),k:cls(n),pe:i>=p}))}
+function view(){const a=allN().filter(n=>!n.pe);return a.sort((x,y)=>sortBy==='v'?y.val-x.val:sortBy==='c'?ORD[x.k.c]-ORD[y.k.c]||x.d-y.d:x.d-y.d)}
+function render(){const A=allN(),all=A.filter(n=>!n.pe),c={rel:0,dv:0,nr:0};all.forEach(n=>c[n.k.c]++);const urg=all.filter(n=>n.k.c!=='nr'&&n.d<=7).length;
+$('kpis').innerHTML=[[all.length,'anunțuri analizate'],[c.rel,'relevante'],[c.dv,'de verificat'],[urg,'urgente (≤7 zile)']].map(x=>`<div class="k"><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
+const t=all.length||1;$('st').innerHTML=['rel','dv','nr'].map(k=>`<i class="s-${k}" style="width:${c[k]/t*100}%" title="${LBL[k]}"></i>`).join('');
+$('stl').textContent=`Relevante ${c.rel} · De verificat ${c.dv} · Nerelevante ${c.nr}`;
+const cnt=Array(14).fill(0),ur=Array(14).fill(false);all.filter(n=>n.k.c!=='nr'&&n.d>=0&&n.d<14).forEach(n=>{cnt[n.d]++;if(n.d<=7)ur[n.d]=true});const mx=Math.max(1,...cnt);
+$('dl').innerHTML=cnt.map((v,i)=>`<div class="${ur[i]?'u':''}" style="height:${v/mx*100}%" title="${v} termene"></div>`).join('');$('dn').innerHTML=cnt.map((v,i)=>`<span>${i||'azi'}</span>`).join('');
+const F=[['all','Toate'],['rel','Relevante'],['dv','De verificat'],['nr','Nerelevante'],['urg','Urgente']];
+$('chips').innerHTML=F.map(f=>`<button data-f="${f[0]}" aria-pressed="${filter===f[0]}">${f[1]}</button>`).join('');
+const ql=qs.toLowerCase();
+const rows=view().filter(n=>(filter==='all'||(filter==='urg'?(n.k.c!=='nr'&&n.d<=7):n.k.c===filter))&&(!ql||(n.aut+' '+n.obj).toLowerCase().includes(ql)));
+$('lst').innerHTML=rows.map(n=>`<div class="it ${n.k.c} ${fresh===n.id?'nw':''}"><h3 data-o="${n.id}">${open[n.id]?'▾':'▸'} ${n.id} · ${n.obj}</h3><div class="meta">${n.aut} · CPV ${n.cpv} · ${fmt(n.val)} lei</div>
+<div><span class="bd b-${n.k.c}">${LBL[n.k.c]}</span> ${n.d<=7&&n.k.c!=='nr'?'<span class="bd b-urg">Termen în '+n.d+' zile</span> ':'<span class="meta">Termen: '+dm(n)+' ('+n.d+' zile)</span>'}</div>
+<div class="meta">Motiv AI: ${n.k.m}</div>
+${open[n.id]?'<div class="dt">'+checks(n).map(x=>`<div class="${x[0]?'y':'x'}">${x[0]?'✓':'✗'} ${x[1]}</div>`).join('')+'</div>':''}
+<div class="act"><span class="meta">Decizia ta:</span><button data-id="${n.id}" data-a="ok" class="${dec[n.id]==='ok'?'on-ok':''}">Aprobă</button><button data-id="${n.id}" data-a="no" class="${dec[n.id]==='no'?'on-no':''}">Respinge</button></div></div>`).join('')||'<div class="pan">Niciun anunț pentru filtrul ales.</div>';
+const nd=Object.values(dec).filter(Boolean).length,tt=all.filter(n=>n.k.c!=='nr').length||1;
+$('dp').textContent=`Decizii luate: ${nd} (din ${all.filter(n=>n.k.c!=='nr').length} anunțuri relevante sau de verificat)`;$('dpb').style.width=Math.min(100,nd/tt*100)+'%';
+try{window.claude?.hot?.snapshot(()=>({crit,dec,extra,filter,qs,sortBy}))}catch(e){}}
+function summary(){const all=view().filter(n=>n.k.c!=='nr').sort((a,b)=>a.d-b.d);const u=all.filter(n=>n.d<=7);const r=all.filter(n=>n.k.c==='rel').length;
+return `SINTEZĂ ZILNICĂ – 21.12.2026 (ciornă, netrimisă)\n• Anunțuri analizate: ${allN().filter(n=>!n.pe).length}\n• Relevante: ${r}; de verificat: ${all.length-r}\n• Termene în următoarele 7 zile:\n`+(u.map(n=>`  - ${n.id} ${n.obj} (${n.aut}), ${n.d} zile`).join('\n')||'  - niciunul')+`\n• Decizii luate de om: ${Object.values(dec).filter(v=>v==='ok').length} aprobate, ${Object.values(dec).filter(v=>v==='no').length} respinse.\nNimic nu a fost trimis. Aștept aprobarea.`}
+function csv(){return ['ID;Autoritate;Obiect;CPV;Valoare;Termen;Incadrare;Motiv;Decizie'].concat(view().map(n=>[n.id,n.aut,n.obj,n.cpv,n.val,n.termen,LBL[n.k.c],n.k.m,dec[n.id]||''].join(';'))).join('\n')}
+async function cp(t,msg){try{await navigator.clipboard.writeText(t);$('cm').textContent=msg}catch(e){$('cm').textContent='Copierea nu a reușit; selectează textul manual.'}}
+function mk(){$('cpv').innerHTML=Object.entries(DIVS).map(([k,v])=>`<label><input type="checkbox" data-d="${k}" ${crit.divs.includes(k)?'checked':''}>${k} · ${v}</label>`).join('');$('min').value=crit.min;$('zile').value=crit.zile;
+$('fc').innerHTML=Object.entries(DIVS).map(([k,v])=>`<option value="${k}">CPV ${k} – ${v}</option>`).join('');$('so').value=sortBy}
+function runBatch(){const tot=BASE.length+extra.length;clearInterval(timer);done=0;render();
+timer=setInterval(()=>{done++;const a=BASE.concat(extra);$('rp').style.width=done/tot*100+'%';$('rl').textContent=`Analizez ${a[done-1].id}… (${done}/${tot})`;
+if(done>=tot){clearInterval(timer);done=null;$('rl').textContent='Analiză încheiată. Verifică și aprobă.';}render()},90)}
+function start(d){if(d&&d.crit){crit=d.crit;dec=d.dec||{};extra=d.extra||[];filter=d.filter||'all';qs=d.qs||'';sortBy=d.sortBy||'t'}mk();$('q').value=qs;render();
+$('min').oninput=e=>{crit.min=+e.target.value||0;render()};$('zile').oninput=e=>{crit.zile=+e.target.value||0;render()};
+$('cpv').onchange=e=>{const k=e.target.dataset.d;crit.divs=e.target.checked?[...new Set([...crit.divs,k])]:crit.divs.filter(x=>x!==k);render()};
+$('chips').onclick=e=>{if(e.target.dataset.f){filter=e.target.dataset.f;render()}};
+$('so').onchange=e=>{sortBy=e.target.value;render()};$('q').oninput=e=>{qs=e.target.value;render()};
+$('lst').onclick=e=>{const h=e.target.closest('h3[data-o]');if(h){open[h.dataset.o]=!open[h.dataset.o];render();return}
+const b=e.target.closest('button[data-id]');if(!b)return;const i=b.dataset.id;dec[i]=dec[i]===b.dataset.a?undefined:b.dataset.a;render()};
+$('bs').onclick=()=>{$('sy').hidden=false;$('sy').textContent=summary()};
+$('bc').onclick=()=>cp(summary(),'Sinteza a fost copiată.');$('bv').onclick=()=>cp(csv(),'Evidența a fost copiată în format CSV.');
+$('br').onclick=runBatch;
+$('bz').onclick=()=>{clearInterval(timer);crit=JSON.parse(JSON.stringify(DEF));dec={};extra=[];filter='all';qs='';sortBy='t';open={};done=null;fresh=null;mk();$('q').value='';$('rp').style.width='100%';$('rl').textContent='Demo resetat. Toate anunțurile sunt analizate.';$('sy').hidden=true;render()};
+$('fm').onsubmit=e=>{e.preventDefault();const n={id:'N-'+String(extra.length+1).padStart(3,'0'),aut:$('fa').value.trim(),obj:$('fo').value.trim(),cpv:$('fc').value+'000000',val:+$('fv').value,termen:$('ft').value,cer:$('fe').value.trim()};
+extra.push(n);fresh=n.id;open[n.id]=true;const k=cls(n);$('fmm').textContent=`AI: ${LBL[k.c]} – ${k.m}`;$('fm').reset();$('fc').value=n.cpv.slice(0,2);filter='all';render()};
+$('ft').min='2026-12-21'}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
+</script>
+</body>
+</html>
